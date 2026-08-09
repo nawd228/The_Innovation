@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only">
+  <info>
+    <title>The Innovation - Mendeley</title>
+    <id>http://www.zotero.org/styles/the-innovation-mendeley</id>
+    <link href="http://www.zotero.org/styles/the-innovation-mendeley" rel="self"/>
+    <link href="https://www.the-innovation.org/" rel="documentation"/>
+    <author>
+      <name>Custom CSL adaptation</name>
+    </author>
+    <category citation-format="numeric"/>
+    <category field="science"/>
+    <issn>2666-6758</issn>
+    <summary>The Innovation numeric superscript style for Mendeley.</summary>
+    <updated>2026-08-09T00:00:00+00:00</updated>
+  </info>
+
+  <macro name="author">
+    <names variable="author">
+      <name initialize-with="." name-as-sort-order="all" sort-separator=" "
+            delimiter=", " and="text" delimiter-precedes-last="always"
+            et-al-min="4" et-al-use-first="3"/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year" prefix=" (" suffix=")."/>
+    </date>
+  </macro>
+
+  <macro name="title">
+    <text variable="title"/>
+  </macro>
+
+  <macro name="journal">
+    <text variable="container-title" form="short"/>
+  </macro>
+
+  <macro name="volume">
+    <text variable="volume" font-weight="bold"/>
+  </macro>
+
+  <macro name="pages">
+    <text variable="page"/>
+  </macro>
+
+  <macro name="doi">
+    <choose>
+      <if variable="DOI">
+        <text variable="DOI" prefix=" https://doi.org/"/>
+      </if>
+    </choose>
+  </macro>
+
+  <macro name="publisher">
+    <group delimiter=", ">
+      <text variable="publisher"/>
+      <text variable="publisher-place"/>
+    </group>
+  </macro>
+
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout delimiter="," vertical-align="sup">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <bibliography et-al-min="4" et-al-use-first="3" entry-spacing="0" line-spacing="1">
+    <layout>
+      <text variable="citation-number" suffix=". "/>
+      <choose>
+        <if type="article-journal" match="any">
+          <text macro="author"/>
+          <text macro="year"/>
+          <text macro="title" prefix=" "/>
+          <text macro="journal" prefix=" "/>
+          <text macro="volume" prefix=" "/>
+          <text macro="pages" prefix=", "/>
+          <text macro="doi" prefix="."/>
+        </if>
+        <else-if type="book" match="any">
+          <text macro="author"/>
+          <text macro="year"/>
+          <text macro="title" prefix=" " font-style="italic"/>
+          <text macro="publisher" prefix=". "/>
+          <text macro="doi" prefix="."/>
+        </else-if>
+        <else-if type="chapter paper-conference" match="any">
+          <text macro="author"/>
+          <text macro="year"/>
+          <text macro="title" prefix=" "/>
+          <text variable="container-title" prefix=" In: " font-style="italic"/>
+          <text macro="publisher" prefix=". "/>
+          <text variable="page" prefix=", "/>
+          <text macro="doi" prefix="."/>
+        </else-if>
+        <else>
+          <text macro="author"/>
+          <text macro="year"/>
+          <text macro="title" prefix=" "/>
+          <text variable="container-title" prefix=". "/>
+          <text macro="publisher" prefix=". "/>
+          <text variable="URL" prefix=". "/>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>
