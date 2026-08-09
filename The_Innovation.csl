@@ -1,67 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
-<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only">
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-GB">
   <info>
-    <title>The Innovation - Mendeley</title>
-    <id>http://www.zotero.org/styles/the-innovation-mendeley</id>
-    <link href="http://www.zotero.org/styles/the-innovation-mendeley" rel="self"/>
+    <title>The Innovation - Mendeley Custom</title>
+    <id>http://www.zotero.org/styles/the-innovation-mendeley-custom</id>
+    <link href="http://www.zotero.org/styles/the-innovation-mendeley-custom" rel="self"/>
     <link href="https://www.the-innovation.org/" rel="documentation"/>
     <author>
-      <name>Custom CSL adaptation</name>
+      <name>Custom adaptation from validated NLM/Vancouver superscript CSL</name>
     </author>
     <category citation-format="numeric"/>
     <category field="science"/>
-    <issn>2666-6758</issn>
-    <summary>The Innovation numeric superscript style for Mendeley.</summary>
-    <updated>2026-08-09T00:00:00+00:00</updated>
+    <summary>The Innovation custom style derived from the validated Nature Publishing Group NLM/Vancouver superscript CSL.</summary>
+    <updated>2026-08-09T08:45:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
 
   <macro name="author">
-    <names variable="author">
-      <name initialize-with="." name-as-sort-order="all" sort-separator=" "
-            delimiter=", " and="text" delimiter-precedes-last="always"
-            et-al-min="4" et-al-use-first="3"/>
+    <names variable="author" suffix=". ">
+      <name sort-separator=" " initialize-with="" name-as-sort-order="all" delimiter=", " delimiter-precedes-last="always" delimiter-precedes-et-al="never"/>
+      <label form="short" prefix=" (" suffix=")"/>
+      <et-al term="et-al" font-style="italic"/>
       <substitute>
         <names variable="editor"/>
-        <text variable="title"/>
       </substitute>
     </names>
   </macro>
 
-  <macro name="year">
-    <date variable="issued">
-      <date-part name="year" prefix=" (" suffix=")."/>
-    </date>
-  </macro>
-
-  <macro name="title">
-    <text variable="title"/>
-  </macro>
-
-  <macro name="journal">
-    <text variable="container-title" form="short"/>
-  </macro>
-
-  <macro name="volume">
-    <text variable="volume" font-weight="bold"/>
-  </macro>
-
-  <macro name="pages">
-    <text variable="page"/>
-  </macro>
-
-  <macro name="doi">
-    <choose>
-      <if variable="DOI">
-        <text variable="DOI" prefix=" https://doi.org/"/>
-      </if>
-    </choose>
+  <macro name="editor">
+    <names variable="editor" suffix=". ">
+      <name sort-separator=" " initialize-with="" name-as-sort-order="all" delimiter=", " delimiter-precedes-last="always" delimiter-precedes-et-al="never"/>
+      <label form="short" prefix=" (" suffix=")" strip-periods="true"/>
+      <et-al term="et-al" font-style="italic"/>
+    </names>
   </macro>
 
   <macro name="publisher">
     <group delimiter=", ">
-      <text variable="publisher"/>
-      <text variable="publisher-place"/>
+      <group delimiter=": ">
+        <text variable="publisher"/>
+        <text variable="publisher-place"/>
+      </group>
+      <group>
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      </group>
     </group>
+  </macro>
+
+  <macro name="access">
+    <choose>
+      <if variable="page" match="none">
+        <choose>
+          <if variable="DOI">
+            <text variable="DOI" prefix=" doi:"/>
+          </if>
+          <else-if variable="URL">
+            <text variable="URL"/>
+            <group prefix=" (" suffix=")." delimiter=" ">
+              <text term="accessed"/>
+              <date variable="accessed">
+                <date-part name="day" prefix=" "/>
+                <date-part name="month" prefix=" " form="short" strip-periods="true"/>
+                <date-part name="year"/>
+              </date>
+            </group>
+          </else-if>
+        </choose>
+      </if>
+    </choose>
+  </macro>
+
+  <macro name="journal-title">
+    <choose>
+      <if type="article-journal article-magazine" match="any">
+        <text variable="container-title" form="short" font-style="italic" strip-periods="true"/>
+      </if>
+      <else>
+        <text variable="container-title" suffix=". " form="short"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="title">
+    <choose>
+      <if type="book thesis" match="any">
+        <text variable="title" font-style="italic"/>
+      </if>
+      <else>
+        <text variable="title"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="ordinal"/>
+          <text term="edition" form="short"/>
+        </group>
+      </if>
+      <else>
+        <text variable="edition" suffix="."/>
+      </else>
+    </choose>
   </macro>
 
   <citation collapse="citation-number">
@@ -73,44 +116,46 @@
     </layout>
   </citation>
 
-  <bibliography et-al-min="4" et-al-use-first="3" entry-spacing="0" line-spacing="1">
-    <layout>
-      <text variable="citation-number" suffix=". "/>
+  <bibliography et-al-min="4" et-al-use-first="3" second-field-align="flush">
+    <layout suffix=".">
+      <text variable="citation-number" suffix=" "/>
+      <text macro="author"/>
       <choose>
-        <if type="article-journal" match="any">
-          <text macro="author"/>
-          <text macro="year"/>
-          <text macro="title" prefix=" "/>
-          <text macro="journal" prefix=" "/>
-          <text macro="volume" prefix=" "/>
-          <text macro="pages" prefix=", "/>
-          <text macro="doi" prefix="."/>
+        <if type="bill book graphic legal_case legislation motion_picture report song" match="any">
+          <text macro="title" suffix=". "/>
+          <group prefix=" " delimiter=" ">
+            <text macro="edition"/>
+            <text macro="publisher"/>
+          </group>
         </if>
-        <else-if type="book" match="any">
-          <text macro="author"/>
-          <text macro="year"/>
-          <text macro="title" prefix=" " font-style="italic"/>
-          <text macro="publisher" prefix=". "/>
-          <text macro="doi" prefix="."/>
-        </else-if>
         <else-if type="chapter paper-conference" match="any">
-          <text macro="author"/>
-          <text macro="year"/>
-          <text macro="title" prefix=" "/>
-          <text variable="container-title" prefix=" In: " font-style="italic"/>
-          <text macro="publisher" prefix=". "/>
-          <text variable="page" prefix=", "/>
-          <text macro="doi" prefix="."/>
+          <text macro="title" suffix=". "/>
+          <group prefix=" " suffix=". ">
+            <text term="in" suffix=": " text-case="capitalize-first"/>
+            <text macro="editor"/>
+            <text variable="container-title" font-style="italic"/>
+          </group>
+          <group prefix=" " delimiter=", ">
+            <text macro="publisher"/>
+            <group delimiter=" ">
+              <label variable="page" form="short" strip-periods="true"/>
+              <text variable="page"/>
+            </group>
+          </group>
         </else-if>
         <else>
-          <text macro="author"/>
-          <text macro="year"/>
-          <text macro="title" prefix=" "/>
-          <text variable="container-title" prefix=". "/>
-          <text macro="publisher" prefix=". "/>
-          <text variable="URL" prefix=". "/>
+          <date variable="issued" prefix="(" suffix="). ">
+            <date-part name="year"/>
+          </date>
+          <text macro="title" suffix=". "/>
+          <text macro="journal-title"/>
+          <group prefix=" " suffix=".">
+            <text variable="volume" font-weight="bold"/>
+            <text variable="page" prefix=", "/>
+          </group>
         </else>
       </choose>
+      <text macro="access"/>
     </layout>
   </bibliography>
 </style>
